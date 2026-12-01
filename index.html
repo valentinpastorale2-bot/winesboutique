@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KHJWCV2K');</script>
 <!-- End Google Tag Manager -->
 <title>Wines Boutique &amp; Delicatessen — Venta y distribución de vinos</title>
-<meta name="description" content="Veintitrés etiquetas de bodegas boutique y dieciséis productos de delicatessen. Venta y distribución para restaurantes, bares, vinotecas y almacenes. Promociones en la primera compra y envíos a CABA y toda la Provincia de Buenos Aires.">
+<meta name="description" content="Veinticuatro etiquetas de bodegas boutique y dieciséis productos de delicatessen. Venta y distribución para restaurantes, bares, vinotecas y almacenes. Promociones en la primera compra y envíos a CABA y toda la Provincia de Buenos Aires.">
 <link rel="canonical" href="https://valentinpastorale2-bot.github.io/winesboutique/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#45101c">
@@ -292,6 +292,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .anim-portada .condiciones{opacity:0; animation:surge .8s ease .78s forwards;}
   .anim-portada .portada .btn-wa{opacity:0; animation:surge .8s ease .88s forwards;}
   .anim-portada .marcas{opacity:0; animation:surge .9s ease 1.05s forwards;}
+  .anim-portada .promo{opacity:0; animation:surge 1s cubic-bezier(.2,.75,.3,1) .45s forwards;}
   @keyframes surge{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
 
   @media (prefers-reduced-motion:reduce){
@@ -302,7 +303,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .aparece,.aparece.visible{opacity:1; transform:none; transition:none;}
     .anim-portada .logo,.anim-portada .bajada,.anim-portada .para,.anim-portada .exclusivo,
     .anim-portada .condiciones,.anim-portada .portada .btn-wa,
-    .anim-portada .marcas{opacity:1; animation:none;}
+    .anim-portada .marcas,.anim-portada .promo{opacity:1; animation:none;}
     .marcas-lista a{transition:none;}
     .marcas-lista a:hover{transform:none;}
   }
@@ -526,6 +527,126 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   footer{padding-bottom:5.5rem;}   /* que el flotante nunca tape la leyenda legal */
 
+
+  /* ---------- Promo del mes ----------
+     Flyer en terciopelo bordó con filete dorado, como una tarjeta impresa.
+     Escritorio: columna derecha de la portada. Celular y tablet: va después
+     de "Para restaurantes…", para que se vea sin scrollear. */
+  .promo{
+    position:relative; text-align:left; color:var(--sobre-bordo);
+    background-color:var(--bordo);
+    background-image:
+      radial-gradient(ellipse 120% 90% at 50% 0%, rgba(255,214,214,0.12), rgba(0,0,0,0) 62%),
+      radial-gradient(ellipse 90% 70% at 50% 110%, rgba(0,0,0,0.38), rgba(0,0,0,0) 68%),
+      repeating-linear-gradient(94deg, rgba(255,255,255,0.028) 0 1px, rgba(0,0,0,0) 1px 4px),
+      repeating-linear-gradient(176deg, rgba(0,0,0,0.05) 0 1px, rgba(0,0,0,0) 1px 6px);
+    border-radius:6px; padding:9px;
+    box-shadow:0 22px 48px rgba(51,10,20,0.26), 0 3px 10px rgba(51,10,20,0.14);
+  }
+  .promo-marco{
+    border:1px solid rgba(192,160,98,0.55); border-radius:3px;
+    padding:1.3rem 1.35rem 1.1rem;
+  }
+  .promo-volanta{
+    margin:0; text-align:center; color:var(--oro);
+    font-size:0.68rem; letter-spacing:0.34em; text-transform:uppercase; font-weight:600;
+  }
+  .promo-tit{
+    margin:0.15rem 0 0; text-align:center; color:#fff;
+    font-family:"Playfair Display",Georgia,serif; font-weight:400; font-style:italic;
+    font-size:2rem; line-height:1.15;
+  }
+  .promo-tit span{font-style:normal; color:var(--oro);}
+  .promo-tit::after{
+    content:""; display:block; width:54px; height:1px; margin:0.85rem auto 0.2rem;
+    background:var(--oro); opacity:0.8;
+  }
+  .promo-oferta{
+    display:grid; grid-template-columns:92px 1fr; gap:1rem; align-items:center;
+    padding:0.95rem 0; border-top:1px solid rgba(240,228,226,0.13);
+  }
+  .promo-tit + .promo-oferta{border-top:0;}
+  /* las botellas oscuras necesitan una luz detrás para no hundirse en el bordó */
+  .promo-fotos{
+    height:118px; display:flex; align-items:flex-end; justify-content:center; gap:3px;
+    background:radial-gradient(ellipse 62% 58% at 50% 62%, rgba(255,228,216,0.24), rgba(255,228,216,0) 72%);
+  }
+  .promo-fotos img{
+    height:112px; width:auto; display:block;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,0.45));
+  }
+  .promo-num{
+    margin:0; color:var(--oro); line-height:1;
+    font-family:"Playfair Display",Georgia,serif; font-size:2.7rem; font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .promo-num span{font-size:0.62em; margin:0 0.06em; vertical-align:0.12em;}
+  .promo-prod{margin:0.4rem 0 0; color:#fff; font-size:0.95rem; font-weight:500; line-height:1.3;}
+  .promo-prod small{display:block; font-size:0.78rem; font-weight:400; color:var(--sobre-bordo-suave);}
+  .promo-cond{margin:0.45rem 0 0; font-size:0.78rem; letter-spacing:0.03em; color:var(--sobre-bordo);}
+  .promo-link{
+    display:block; margin-top:0.2rem; padding-top:0.95rem; text-align:center;
+    border-top:1px solid rgba(240,228,226,0.13);
+    color:var(--oro); text-decoration:none; font-size:0.7rem; font-weight:600;
+    letter-spacing:0.16em; text-transform:uppercase; transition:color .18s ease;
+  }
+  .promo-link:hover{color:#fff;}
+  .promo-link:focus-visible{outline:2px solid var(--oro); outline-offset:3px;}
+  .promo-link span{font-size:1.2em; vertical-align:-0.05em;}
+  .promo-legal{
+    margin:0.75rem 0 0; text-align:center; font-size:0.62rem; letter-spacing:0.02em;
+    color:var(--sobre-bordo-suave);
+  }
+
+  /* --- celular y tablet: una sola columna, el flyer intercalado --- */
+  .portada-inner.con-promo{display:flex; flex-direction:column; align-items:center;}
+  .con-promo .portada-txt{display:contents;}
+  .con-promo .logo{order:1;}
+  .con-promo .bajada{order:2;}
+  .con-promo .para{order:3;}
+  .con-promo .promo{order:4; width:100%; max-width:430px; margin:1.6rem auto 0;}
+  .con-promo .exclusivo{order:5;}
+  .con-promo .condiciones{order:6;}
+  .con-promo .btn-grande{order:7;}
+  .con-promo .marcas{order:8; width:100%;}
+  @media (max-width:600px){
+    .portada{padding-top:1.5rem;}
+    .con-promo .bajada{margin-top:1.4rem;}
+    .con-promo .promo{margin-top:1.1rem;}
+    .promo-marco{padding:0.9rem 0.8rem 0.9rem; align-items:start;}
+    .promo-tit{font-size:1.6rem;}
+    .promo-tit::after{margin:0.6rem auto 0.4rem;}
+    .promo-marco{display:grid; grid-template-columns:1fr 1fr;}
+    .promo-volanta, .promo-tit, .promo-link, .promo-legal{grid-column:1 / -1;}
+    .promo-tit::after{margin-bottom:0.5rem;}
+    .promo-oferta{
+      grid-template-columns:1fr; gap:0.45rem; justify-items:center; align-content:start;
+      text-align:center; padding:0.3rem 0.4rem 0.7rem; border-top:0;
+    }
+    .promo-oferta + .promo-oferta{border-left:1px solid rgba(240,228,226,0.13);}
+    .promo-fotos{height:78px; width:100%;}
+    .promo-fotos img{height:72px;}
+    .promo-num{font-size:2rem;}
+    .promo-prod{font-size:0.88rem; margin-top:0.3rem;}
+    .promo-prod small{font-size:0.7rem; white-space:nowrap;}
+    .promo-cond{font-size:0.72rem; margin-top:0.35rem;}
+  }
+
+  /* --- escritorio: texto a la izquierda, flyer a la derecha --- */
+  @media (min-width:1080px){
+    .portada-inner.con-promo{
+      display:grid; max-width:1160px;
+      grid-template-columns:minmax(0,1fr) 352px; column-gap:4.5rem;
+      grid-template-areas:"txt promo" "marcas marcas"; align-items:center;
+    }
+    .con-promo .portada-txt{display:block; grid-area:txt;}
+    .con-promo .promo{grid-area:promo; margin:0; max-width:none;}
+    .con-promo .marcas{grid-area:marcas;}
+    .con-promo .logo svg{width:min(620px,100%);}
+    .con-promo .condiciones{flex-direction:column; gap:0.35rem;}
+    .con-promo .condiciones li + li::before{content:none;}
+  }
+
   /* ---------- Ficha plegable ----------
      Es un <details> nativo: funciona sin JavaScript y los lectores de
      pantalla ya saben anunciarlo como un bloque que se abre y se cierra. */
@@ -621,13 +742,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tope">
 <nav class="navbar" aria-label="Secciones del catálogo">
   <div class="navbar-inner">
-    <a href="#vinos">Vinos <span>23</span></a>
+    <a href="#vinos">Vinos <span>24</span></a>
     <a href="#delicatessen">Delicatessen <span>16</span></a>
   </div>
 </nav>
 
 <header class="portada" id="inicio">
-  <div class="portada-inner">
+  <div class="portada-inner con-promo">
+    <div class="portada-txt">
     <h1 class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1432 360" width="1432" height="360" role="img" aria-label="Wines Boutique &amp; Delicatessen">
 <title>Wines Boutique &amp; Delicatessen</title>
 <g fill="currentColor">
@@ -670,6 +792,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
       <span class="btn-txt">Pedir catálogo de productos y precios</span>
     </a>
+    </div>
+    <aside class="promo" aria-labelledby="promo-tit" data-hasta="2027-01-01T00:00:00-03:00">
+      <div class="promo-marco">
+        <p class="promo-volanta">Promo</p>
+        <h2 class="promo-tit" id="promo-tit">Diciembre <span>2026</span></h2>
+        <div class="promo-oferta">
+          <div class="promo-fotos">
+            <img src="img/vinos/abraham-malbec-2019.webp" width="160" height="660" alt="Abraham Reserva Malbec">
+            <img src="img/vinos/abraham-malbec-2018.webp" width="166" height="660" alt="Abraham Gran Reserva Malbec">
+          </div>
+          <div class="promo-txt">
+            <p class="promo-num">6<span>×</span>4</p>
+            <p class="promo-prod">Abraham Malbec <small>Reserva y Gran Reserva</small></p>
+            <p class="promo-cond">Comprando 4 cajas,<br>se entregan 6</p>
+          </div>
+        </div>
+        <div class="promo-oferta">
+          <div class="promo-fotos">
+            <img src="img/vinos/inti-sauvignon.webp" width="180" height="660" alt="Inti Valley Sauvignon Blanc">
+          </div>
+          <div class="promo-txt">
+            <p class="promo-num">2<span>×</span>1</p>
+            <p class="promo-prod">Inti Valley <small>Sauvignon Blanc</small></p>
+            <p class="promo-cond">Comprando 1 caja,<br>se entregan 2</p>
+          </div>
+        </div>
+        <a class="promo-link js-wa" data-origen="promo" href="https://wa.me/5491149408722?text=Hola%20Guillermo%21%20Tengo%20un%20negocio%20y%20quiero%20aprovechar%20la%20promo%20de%20diciembre." target="_blank" rel="noopener">Pedir la promo por WhatsApp <span aria-hidden="true">›</span></a>
+        <p class="promo-legal">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+      </div>
+    </aside>
     <div class="marcas">
       <p class="marcas-tit">Las bodegas que trabajamos</p>
       <ul class="marcas-lista"><li><a href="#vinos" data-bodega="absuelto"><img src="img/bodegas/absuelto.webp" alt="Absuelto" width="163" height="112" style="--h:37px"></a></li><li><a href="#vinos" data-bodega="21black"><img src="img/bodegas/21black.webp" alt="21 Black" width="80" height="116" style="--h:38px"></a></li><li><a href="#vinos" data-bodega="abraham"><img src="img/bodegas/abraham.webp" alt="Abraham" width="258" height="62" style="--h:20px"></a></li><li><a href="#vinos" data-bodega="marcos-pizarro"><img src="img/bodegas/marcos-pizarro.webp" alt="Marcos Pizarro" width="239" height="104" style="--h:30px"></a></li><li><a href="#vinos" data-bodega="ultima-carta"><img src="img/bodegas/ultima-carta.webp" alt="Última Carta" width="122" height="104" style="--h:34px"></a></li><li><a href="#vinos" data-bodega="inti-valley"><img src="img/bodegas/inti-valley.webp" alt="Inti Valley" width="273" height="54" style="--h:18px"></a></li><li><a href="#vinos" data-bodega="capiwine"><img src="img/bodegas/capiwine.webp" alt="Capiwine" width="399" height="104" style="--h:21px"></a></li></ul>
@@ -692,7 +844,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="intro">
     <div class="container">
       <p class="volanta">La selección</p>
-      <h2>Veintitrés etiquetas de bodegas boutique</h2>
+      <h2>Veinticuatro etiquetas de bodegas boutique</h2>
       <p class="medida">Cada uno con su ficha técnica completa. Consultá por el que te interese y te pasamos precios y condiciones por cantidad.</p>
     </div>
   </section>
@@ -731,7 +883,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <path d="M128 64V604Q89 624 30 631L35 667H194L509 191V604Q474 623 413 631L418 667H671L666 631Q611 625 574 604V0H531L191 515V64Q224 45 288 37L284 0H30L36 37Q94 44 128 64Z" transform="translate(1259.72 334.00) scale(0.15000 -0.15000)"/>
 </g>
 </svg></a>
-        <div class="chips"><button class="chip activa" type="button" data-filtro="todas" aria-pressed="true">Todas <span>23</span></button><button class="chip" type="button" data-filtro="absuelto" aria-pressed="false">Absuelto <span>5</span></button><button class="chip" type="button" data-filtro="21black" aria-pressed="false">21 Black <span>1</span></button><button class="chip" type="button" data-filtro="abraham" aria-pressed="false">Abraham <span>7</span></button><button class="chip" type="button" data-filtro="marcos-pizarro" aria-pressed="false">Marcos Pizarro <span>3</span></button><button class="chip" type="button" data-filtro="ultima-carta" aria-pressed="false">Última Carta <span>4</span></button><button class="chip" type="button" data-filtro="inti-valley" aria-pressed="false">Inti Valley <span>2</span></button><button class="chip" type="button" data-filtro="capiwine" aria-pressed="false">Capiwine <span>1</span></button></div>
+        <div class="chips"><button class="chip activa" type="button" data-filtro="todas" aria-pressed="true">Todas <span>24</span></button><button class="chip" type="button" data-filtro="absuelto" aria-pressed="false">Absuelto <span>5</span></button><button class="chip" type="button" data-filtro="21black" aria-pressed="false">21 Black <span>1</span></button><button class="chip" type="button" data-filtro="abraham" aria-pressed="false">Abraham <span>7</span></button><button class="chip" type="button" data-filtro="marcos-pizarro" aria-pressed="false">Marcos Pizarro <span>3</span></button><button class="chip" type="button" data-filtro="ultima-carta" aria-pressed="false">Última Carta <span>4</span></button><button class="chip" type="button" data-filtro="inti-valley" aria-pressed="false">Inti Valley <span>2</span></button><button class="chip" type="button" data-filtro="capiwine" aria-pressed="false">Capiwine <span>2</span></button></div>
       </div>
     </div>
 
@@ -1565,6 +1717,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       </div>
     </article>
+<article class="vino der" id="capiwine-cabernet-franc" data-casa="capiwine">
+      <div class="vino-inner">
+      <div class="vino-foto">
+        <img src="img/vinos/capiwine-cabernet-franc.webp" width="186" height="660" loading="lazy" alt="Botella de Capiwine Cabernet Franc" decoding="async">
+      </div>
+      <div class="vino-ficha">
+        <p class="bodega">Capiwine</p>
+        <h3>Cabernet Franc <span class="anio">2025</span></h3>
+        <p class="tipo">Tinto</p>
+        <p class="cata">Rojo granate brillante, con notas a frutos negros y aromas mentolados. En boca es fresco, fluido y muy fácil de beber.</p>
+        <details class="plegable">
+          <summary>Ver ficha técnica</summary>
+          <div class="bloques">
+          <div class="bloque">
+            <h4>Ficha técnica</h4>
+            <p>Variedad: 100 % Cabernet Franc.</p><p>Winemaker: Bernardo Bossi Bonilla.</p><p>Viñedo a 1200 m s. n. m., de 15 años, plantado sobre pie franco y conducido en espaldero alto. Suelos arenosos con canto rodado aluvial y depósitos calcáreos.</p><p>Cosecha: manual, temprana y a primeras horas de la mañana, en cajas de 15 kg, buscando frescura, fruta y fluidez.</p><p>Vinificación: selección manual de racimos y bayas; fermentación espontánea con levaduras naturales, a baja temperatura, en tanques de acero inoxidable.</p><p>Crianza: un par de meses de reposo antes de ir a la botella.</p>
+          </div>
+          <div class="bloque">
+            <h4>Notas de cata</h4>
+            <p>Color rojo granate no muy intenso, pero brillante. En nariz presenta notas a frutos negros y aromas mentolados. En boca se presenta como un vino fresco, fluido, muy fácil de beber.</p>
+          </div>
+          <div class="bloque">
+            <h4>Datos analíticos</h4>
+            <p>Alcohol: 13,5 % vol.</p><p>pH: 3,58.</p>
+          </div>
+          <div class="bloque">
+            <h4>Origen</h4>
+            <p>Tupungato, Valle de Uco. Mendoza, Argentina.</p>
+          </div>
+          </div>
+        </details>
+        <a class="btn-wa js-wa" data-origen="vino" href="https://wa.me/5491149408722?text=Hola%20Willy%21%20Quiero%20consultar%20por%20el%20Capiwine%20Cabernet%20Franc%202025." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+          Consultar por este vino
+        </a>
+      </div>
+      </div>
+    </article>
   </div>
   </div>
 
@@ -1887,6 +2077,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Movimiento de la página. Todo lo que sigue es opcional: si no corre, o si
    la persona tiene las animaciones desactivadas, la página se ve completa. */
 (function () {
+  /* La promo tiene fecha de vencimiento: pasado ese momento se retira sola y
+     la portada vuelve a su forma de una columna. */
+  (function () {
+    var promo = document.querySelector('.promo[data-hasta]');
+    if (!promo) return;
+    var hasta = Date.parse(promo.getAttribute('data-hasta'));
+    if (!isNaN(hasta) && Date.now() >= hasta) {
+      promo.parentNode.classList.remove('con-promo');
+      promo.parentNode.removeChild(promo);
+    }
+  })();
+
   var fichas = Array.prototype.slice.call(document.querySelectorAll('.lista .vino'));
 
   /* Las bandas se alternan desde acá, y se vuelven a calcular después de cada
@@ -2101,7 +2303,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var pendienteF = false;
     function ubicarFlota() {
       pendienteF = false;
-      var antes = portadaF.getBoundingClientRect().bottom > 80;
+      var cta = portadaF.querySelector('.btn-grande');
+      var rc = cta ? cta.getBoundingClientRect() : portadaF.getBoundingClientRect();
+      var antes = rc.top < window.innerHeight && rc.bottom > 0;   // el de la portada está a la vista
       var despues = cierreF && cierreF.getBoundingClientRect().top < window.innerHeight - 40;
       flota.classList.toggle('guardado', antes || despues);
     }
